@@ -40,6 +40,7 @@ const store = connectmongo.create({
   },
   touchAfter: 24 * 60 * 60,
 });
+
 const sessionOptions = {
   store,
   secret: "superKey",
