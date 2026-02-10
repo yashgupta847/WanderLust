@@ -1,0 +1,99 @@
+<style>
+  .alert-premium {
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    padding: 14px 20px;
+    margin-top: 20px;
+    transition: all 0.4s ease;
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .alert-premium i {
+    font-size: 18px;
+    margin-right: 10px;
+    opacity: 0.8;
+  }
+
+  .alert-premium button.close {
+    position: absolute;
+    right: 16px;
+    top: 10px;
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    color: #888;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+  }
+  .alert-premium button.close:hover {
+    opacity: 1;
+  }
+
+  .alert-success-premium {
+    border-left: 4px solid #2ecc71;
+  }
+
+  .alert-error-premium {
+    border-left: 4px solid #e74c3c;
+  }
+
+  .alert-warning-premium {
+    border-left: 4px solid #f39c12;
+  }
+
+  /* Smooth entrance animation */
+  .alert-premium.show {
+    animation: fadeSlideDown 0.6s ease;
+  }
+
+  @keyframes fadeSlideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<% if (Success && Success.length) { %>
+<div
+  class="alert alert-premium alert-success-premium show col-6 offset-3 text-center"
+>
+  <i class="fa fa-check-circle text-success"></i>
+  <%= Success %>
+  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+    &times;
+  </button>
+</div>
+<% } %> <% if (Error && Error.length) { %>
+<div
+  class="alert alert-premium alert-error-premium show col-6 offset-3 text-center"
+>
+  <i class="fa fa-times-circle text-danger"></i>
+  <%= Error %>
+  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+    &times;
+  </button>
+</div>
+<% } %> <% if (error && error.length) { %>
+<div
+  class="alert alert-premium alert-warning-premium show col-6 offset-3 text-center"
+>
+  <i class="fa fa-exclamation-circle text-warning"></i>
+  <%= error %>
+  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+    &times;
+  </button>
+</div>
+<% } %>

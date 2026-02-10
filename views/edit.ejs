@@ -1,0 +1,126 @@
+<div class="container py-4">
+  <h1 class="text-center mb-4">Edit Listing 🏠</h1>
+
+  <form
+    method="post"
+    action="/listing/<%= list._id %>?_method=PATCH"
+    class="edit-form needs-validation"
+    novalidate
+    enctype="multipart/form-data"
+  >
+    <!-- Title -->
+    <div class="mb-3">
+      <label for="title" class="form-label">Title</label>
+      <input
+        type="text"
+        class="form-control"
+        id="title"
+        name="title"
+        value="<%= list.title %>"
+        required
+      />
+      <div class="invalid-feedback">Please enter a title.</div>
+    </div>
+
+    <!-- Original Image -->
+    <div class="text-center my-3">
+      <p class="fw-semibold mb-2">Original Listing Image</p>
+      <img
+        src="<%= list.image.url %>"
+        alt="Listing Image"
+        class="img-fluid rounded shadow-sm border"
+        style="max-width: 400px; height: auto; object-fit: cover;"
+      />
+    </div>
+
+    <!-- Upload New Image -->
+    <div class="mb-3">
+      <label for="image" class="form-label">Upload New Image (optional)</label>
+      <input
+        type="file"
+        class="form-control"
+        id="image"
+        name="image"
+      />
+      <div class="invalid-feedback">Please upload a valid image.</div>
+    </div>
+
+    <!-- Description -->
+    <div class="mb-3">
+      <label for="desc" class="form-label">Description</label>
+      <textarea
+        id="desc"
+        name="description"
+        class="form-control"
+        rows="4"
+        required
+      ><%= list.description %></textarea>
+      <div class="invalid-feedback">Please enter a description.</div>
+    </div>
+
+    <!-- Price -->
+    <div class="mb-3">
+      <label for="price" class="form-label">Price ($)</label>
+      <input
+        type="number"
+        class="form-control"
+        id="price"
+        name="price"
+        value="<%= list.price %>"
+        required
+        min="500"
+        max="8000"
+      />
+      <div class="invalid-feedback">
+        Please enter a price between $500 and $8000.
+      </div>
+    </div>
+
+    <!-- Location Info -->
+    <p class="loc text-muted mb-3">
+      📍 <%= list.location %>, <%= list.country %>
+    </p>
+
+    <!-- Submit -->
+    <button type="submit" class="btn btn-primary w-100">
+      Update Listing
+    </button>
+  </form>
+</div>
+
+<!-- ✅ Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ✅ Validation Script -->
+<script>
+  (() => {
+    "use strict";
+
+    const forms = document.querySelectorAll(".needs-validation");
+
+    Array.from(forms).forEach((form) => {
+      form.addEventListener(
+        "submit",
+        (event) => {
+          const price = form.querySelector("#price");
+          const priceValue = parseFloat(price.value);
+
+          // Check if price is between 500 and 8000
+          if (priceValue < 500 || priceValue > 8000) {
+            price.setCustomValidity("Invalid price");
+          } else {
+            price.setCustomValidity("");
+          }
+
+          if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+
+          form.classList.add("was-validated");
+        },
+        false
+      );
+    });
+  })();
+</script>

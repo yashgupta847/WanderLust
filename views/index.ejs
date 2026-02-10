@@ -1,0 +1,370 @@
+<link
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  rel="stylesheet"
+/>
+
+<style>
+  #tax-info {
+    display: none;
+  }
+  #filter-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-bottom: 1px solid #e5e5e5;
+    padding: 0.5rem 0;
+  }
+
+  #filters {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding: 1rem 2rem;
+  }
+
+  #filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: 10px;
+    transition: all 0.25s ease;
+    color: #555;
+  }
+
+  .filter i {
+    font-size: 1.3rem;
+    color: #666;
+    transition: color 0.25s ease;
+  }
+
+  .filter p {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #555;
+    margin: 0;
+  }
+
+  .filter:hover {
+    background: #f5f5f5;
+    transform: translateY(-2px);
+    cursor: pointer;
+  }
+
+  .filter:hover i {
+    color: #000;
+  }
+
+  /* Scroll buttons */
+  .scroll-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.8);
+    border: none;
+    font-size: 1.2rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    display: none;
+    z-index: 10;
+  }
+
+  .scroll-btn:hover {
+    background: #f0f0f0;
+  }
+
+  #scroll-left {
+    left: 5px;
+  }
+  #scroll-right {
+    right: 5px;
+  }
+
+  /* Show buttons only on small screens */
+  @media (max-width: 768px) {
+    .scroll-btn {
+      display: block;
+    }
+  }
+  .toggle-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "Poppins", sans-serif;
+    margin: 1rem 0;
+  }
+
+  /* ===== Switch Base ===== */
+  .toggle {
+    position: relative;
+    width: 50px;
+    height: 28px;
+    background: #d6d6d6;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background 0.4s ease;
+  }
+
+  /* ===== The Circular Knob ===== */
+  .toggle::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    transition: all 0.35s ease;
+  }
+
+  /* ===== Active State ===== */
+  input[type="checkbox"]:checked + .toggle {
+    background: linear-gradient(135deg, #007bff, #00c3ff);
+    box-shadow: 0 0 8px rgba(0, 123, 255, 0.4);
+  }
+
+  input[type="checkbox"]:checked + .toggle::after {
+    left: calc(100% - 25px);
+  }
+
+  .toggle-label {
+    font-size: 1rem;
+    color: #444;
+    user-select: none;
+    transition: color 0.3s ease;
+  }
+
+  .toggle-label:hover {
+    color: #007bff;
+  }
+
+  @media (max-width: 600px) {
+    .toggle-wrapper {
+      gap: 6px;
+    }
+    .toggle-label {
+      font-size: 0.9rem;
+    }
+  }
+</style>
+<!-- <form
+  action="/listings/filter"
+  method="get"
+  style="margin: 15px 0; text-align: center"
+>
+  <label for="rangePrice">Max Price: ₹ <span id="rangeValue">1000</span></label
+  ><br />
+
+  <input
+    type="range"
+    name="max"
+    id="rangePrice"
+    min="500"
+    max="20000"
+    step="100"
+    value="1000"
+    style="width: 10%"
+  />
+
+  <button
+    type="submit"
+    style="
+      padding: 6px 10px;
+      margin-left: 10px;
+      color: white;
+      background-color: #3295b3;
+    "
+  >
+    Apply
+  </button>
+</form> -->
+
+<script>
+  const slider = document.getElementById("rangePrice");
+  const priceSpan = document.getElementById("rangeValue");
+  slider.oninput = () => {
+    priceSpan.innerText = slider.value;
+  };
+</script>
+
+<!-- <div class="tax-toogle">
+  <div class="form-check-reverse form-switch" style="margin-left: 15px;">
+    <input
+      class="form-check-input"
+      type="checkbox"
+      role="switch"
+      id="switchCheckDefault"
+      
+    />
+    <label
+      class="form-check-label"
+      for="switchCheckDefault "
+      style="margin: 15px 0; text-align: center"
+      >Display total after taxes</label
+    >
+  </div>
+</div> -->
+
+<div id="filter-wrapper">
+  <button id="scroll-left" class="scroll-btn">
+    <i class="fa-solid fa-chevron-left"></i>
+  </button>
+
+  <div id="filters">
+    <div class="filter">
+      <i class="fa-solid fa-fire"></i>
+      <p>Trending</p>
+    </div>
+    <div class="filter">
+      <i class="fa-solid fa-bed"></i>
+      <p>Rooms</p>
+    </div>
+    <div class="filter">
+      <i class="fa-solid fa-mountain-city"></i>
+      <p>Iconic Cities</p>
+    </div>
+    <div class="filter">
+      <i class="fa-solid fa-mountain-sun"></i>
+      <p>Mountains</p>
+    </div>
+    <div class="filter">
+      <i class="fa-brands fa-fort-awesome"></i>
+      <p>Castles</p>
+    </div>
+    <div class="filter">
+      <i class="fa-solid fa-water-ladder"></i>
+      <p>Amazing Pools</p>
+    </div>
+    <div class="filter">
+      <i class="fa-solid fa-route"></i>
+      <p>Camping</p>
+    </div>
+    <div class="filter">
+      <i class="fa-solid fa-route"></i>
+      <p>Camping</p>
+    </div>
+    <div class="filter">
+      <i class="fa-solid fa-route"></i>
+      <p>Camping</p>
+    </div>
+    <div class="filter">
+      <i class="fa-solid fa-route"></i>
+      <p>Camping</p>
+    </div>
+    <div class="filter">
+      <i class="fa-solid fa-route"></i>
+      <p>Camping</p>
+    </div>
+    <div class="filter">
+      <i class="fa-solid fa-route"></i>
+      <p>Camping</p>
+    </div>
+    <div class="filter">
+      <i class="fa-solid fa-route"></i>
+      <p>Camping</p>
+    </div>
+    <div class="filter">
+      <i class="fa-solid fa-route"></i>
+      <p>Camping</p>
+    </div>
+    <div class="filter">
+      <i class="fa-solid fa-route"></i>
+      <p>Camping</p>
+    </div>
+    <div class="filter">
+      <i class="fa-solid fa-route"></i>
+      <p>Camping</p>
+    </div>
+    <div class="filter">
+      <i class="fa-solid fa-route"></i>
+      <p>Camping</p>
+    </div>
+    <div class="filter">
+      <i class="fa-solid fa-route"></i>
+      <p>Camping</p>
+    </div>
+    <div class="filter">
+      <i class="fa-solid fa-route"></i>
+      <p>Camping</p>
+    </div>
+    <div class="filter">
+      <i class="fa-solid fa-wheat-awn"></i>
+      <p>Farms</p>
+    </div>
+    <div class="filter">
+      <i class="fa-solid fa-snowman"></i>
+      <p>Arctic</p>
+    </div>
+  </div>
+
+  <button id="scroll-right" class="scroll-btn">
+    <i class="fa-solid fa-chevron-right"></i>
+  </button>
+</div>
+
+<script>
+  const filters = document.getElementById("filters");
+  const leftBtn = document.getElementById("scroll-left");
+  const rightBtn = document.getElementById("scroll-right");
+
+  leftBtn.addEventListener("click", () => {
+    filters.scrollBy({ left: -200, behavior: "smooth" });
+  });
+
+  rightBtn.addEventListener("click", () => {
+    filters.scrollBy({ left: 200, behavior: "smooth" });
+  });
+</script>
+
+<div class="listings-container">
+  <% allData.forEach(list => { %>
+  <form
+    action="/listing/<%= list._id %>/view"
+    method="get"
+    class="listing-form"
+  >
+    <div class="listing-card">
+      <div class="listing-image">
+        <img src="<%= list.image.url %>" alt="<%= list.title %>" />
+      </div>
+
+      <div class="listing-details">
+        <h2><%= list.title %></h2>
+        <p><%= list.description %></p>
+        <p class="price">
+          <i class="fa-solid fa-indian-rupee-sign"></i><%=
+          list.price.toLocaleString("en-IN") %>/night
+          <i class="tax-info" style="display: none"> &nbsp; &nbsp; +18% GST</i>
+        </p>
+        <p class="location"><%= list.location %>, <%= list.country %></p>
+        <a href="/listing/<%= list._id %>/view" class="view-link">View</a>
+      </div>
+    </div>
+  </form>
+  <% }) %>
+</div>
+
+<script>
+  const taxSwitch = document.getElementById("switchCheckDefault");
+  const allTaxInfo = document.querySelectorAll(".tax-info");
+
+  taxSwitch.addEventListener("change", (e) => {
+    allTaxInfo.forEach((item) => {
+      item.style.display = e.target.checked ? "inline" : "none";
+    });
+  });
+</script>

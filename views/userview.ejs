@@ -1,0 +1,64 @@
+<div class="container my-5">
+    <h3>Your All Precious Review</h3>
+  <div class="row">
+    <% review.forEach(r => { %>
+    <div class="col-md-4 mb-4">
+      <div
+        class="card shadow-sm border-0 rounded-4 p-3 h-100"
+        style="transition: 0.3s"
+      >
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="badge badge-dark px-3 py-2"> <%= r.rating %> ★ </span>
+          <a href="/listing/<%=r.listing._id%>/view"
+            ><small class="text-muted"> <%= r.listing.title %> </small></a
+          >
+        </div>
+
+        <p class="mb-3 text-secondary" style="font-size: 15px">
+          <%= r.comment %>
+        </p>
+
+        <hr class="mt-auto" />
+      </div>
+    </div>
+    <% }) %>
+  </div>
+</div>
+
+  <style>
+  .card {
+    border-radius: 18px!important;
+    border: 1px solid rgba(0,0,0,0.06)!important;
+    transition: 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.08)!important;
+    border-color: rgba(0,145,164,0.35)!important; /* light hint of your color */
+  }
+
+  .badge-dark {
+    background: rgb(0,145,164)!important;  /* only accent here */
+    color: #fff!important;
+    font-weight: 500;
+    border-radius: 8px;
+  }
+
+  small.text-muted {
+    color: rgba(0,0,0,0.55)!important;
+    transition: 0.2s;
+  }
+
+  small.text-muted:hover {
+    color: rgb(0,145,164)!important;
+    text-decoration: none;
+  }
+
+  h3 {
+    border-left: 6px solid rgb(0,145,164);
+    padding-left: 10px;
+    font-weight: 600;
+    margin-bottom: 25px;
+  }
+</style>
